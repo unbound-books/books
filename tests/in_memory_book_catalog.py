@@ -1,7 +1,7 @@
 import re
 
-from core.domain.book import Book
-from core.domain.search import SearchQuery, SearchResult
+from unbound_books.core.domain.book import Book
+from unbound_books.core.domain.search import SearchQuery, SearchResult
 
 
 class InMemoryBookCatalog:

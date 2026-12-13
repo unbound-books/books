@@ -1,5 +1,5 @@
-from core.domain.search import SearchQuery, SearchResult
-from core.ports import BookCatalog, SpellChecker
+from unbound_books.core.domain.search import SearchQuery, SearchResult
+from unbound_books.core.ports import BookCatalog, SpellChecker
 
 
 class SearchBooks:

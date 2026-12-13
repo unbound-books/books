@@ -1,10 +1,10 @@
 import pytest
 
-from core.domain.errors import BookNotFound, InvalidRequest
-from core.domain.page import Page
-from core.domain.search import SearchQuery, SearchText
-from core.use_cases.get_book import GetBook
-from core.use_cases.search_books import SearchBooks
+from unbound_books.core.domain.errors import BookNotFound, InvalidRequest
+from unbound_books.core.domain.page import Page
+from unbound_books.core.domain.search import SearchQuery, SearchText
+from unbound_books.core.use_cases.get_book import GetBook
+from unbound_books.core.use_cases.search_books import SearchBooks
 from tests.books import FRANKENSTEIN, to_book
 from tests.in_memory_book_catalog import InMemoryBookCatalog
 from tests.in_memory_spell_checker import InMemorySpellChecker

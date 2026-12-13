@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from adapters.api.books import add_error_handlers, books_router
-from core.use_cases.get_book import GetBook
-from core.use_cases.search_books import SearchBooks
+from unbound_books.adapters.api.books import add_error_handlers, books_router
+from unbound_books.core.use_cases.get_book import GetBook
+from unbound_books.core.use_cases.search_books import SearchBooks
 from tests.books import FRANKENSTEIN, to_book
 from tests.in_memory_book_catalog import InMemoryBookCatalog
 from tests.in_memory_spell_checker import InMemorySpellChecker

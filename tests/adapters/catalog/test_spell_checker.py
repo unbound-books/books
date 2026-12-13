@@ -3,10 +3,10 @@ from functools import partial
 
 import pytest
 
-from adapters.catalog.pipeline.load import connect, load
-from adapters.catalog.spelling import SymSpellChecker, read_vocabulary
-from adapters.catalog.sqlite_client import SqliteClient
-from core.domain.search import SearchText
+from unbound_books.adapters.catalog.pipeline.load import connect, load
+from unbound_books.adapters.catalog.spelling import SymSpellChecker, read_vocabulary
+from unbound_books.adapters.catalog.sqlite_client import SqliteClient
+from unbound_books.core.domain.search import SearchText
 from tests.books import SAMPLE
 from tests.in_memory_spell_checker import InMemorySpellChecker
 

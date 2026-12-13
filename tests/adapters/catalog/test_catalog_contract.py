@@ -4,11 +4,11 @@ from contextlib import closing
 
 import pytest
 
-from adapters.catalog.catalog import SqliteBookCatalog
-from adapters.catalog.pipeline.load import connect, load
-from adapters.catalog.sqlite_client import SqliteClient
-from core.domain.page import Page
-from core.domain.search import SearchQuery, SearchText
+from unbound_books.adapters.catalog.catalog import SqliteBookCatalog
+from unbound_books.adapters.catalog.pipeline.load import connect, load
+from unbound_books.adapters.catalog.sqlite_client import SqliteClient
+from unbound_books.core.domain.page import Page
+from unbound_books.core.domain.search import SearchQuery, SearchText
 from tests.books import FRANKENSTEIN, SAMPLE, to_book
 from tests.in_memory_book_catalog import InMemoryBookCatalog
 

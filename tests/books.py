@@ -1,7 +1,7 @@
 """Sample books, both as the pipeline reads them and as the core sees them."""
 
-from adapters.catalog.pipeline.parse import AuthorRecord, BookRecord
-from core.domain.book import Author, Book, DownloadLink, Format
+from unbound_books.adapters.catalog.pipeline.parse import AuthorRecord, BookRecord
+from unbound_books.core.domain.book import Author, Book, DownloadLink, Format
 
 SHELLEY = AuthorRecord(
     61, "Shelley, Mary Wollstonecraft", 1797, 1851, ("Shelley, Mary W.",)

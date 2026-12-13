@@ -7,7 +7,7 @@ from functools import cached_property
 
 from symspellpy import SymSpell, Verbosity
 
-from core.domain.search import MAX_TEXT_LENGTH, SearchText
+from unbound_books.core.domain.search import MAX_TEXT_LENGTH, SearchText
 
 from . import queries
 from .sqlite_client import SqliteClient

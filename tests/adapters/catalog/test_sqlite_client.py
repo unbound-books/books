@@ -4,7 +4,7 @@ from contextlib import closing
 
 import pytest
 
-from adapters.catalog.sqlite_client import SqliteClient
+from unbound_books.adapters.catalog.sqlite_client import SqliteClient
 
 
 @pytest.fixture

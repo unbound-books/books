@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from adapters.api.health import health_router
+from unbound_books.adapters.api.health import health_router
 
 
 def test_reports_the_import_progress():

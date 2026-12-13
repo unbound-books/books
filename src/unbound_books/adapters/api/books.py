@@ -5,12 +5,12 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from core.domain.book import Book
-from core.domain.errors import BookNotFound, InvalidRequest
-from core.domain.page import Page
-from core.domain.search import SearchQuery, SearchText
-from core.use_cases.get_book import GetBook
-from core.use_cases.search_books import SearchBooks
+from unbound_books.core.domain.book import Book
+from unbound_books.core.domain.errors import BookNotFound, InvalidRequest
+from unbound_books.core.domain.page import Page
+from unbound_books.core.domain.search import SearchQuery, SearchText
+from unbound_books.core.use_cases.get_book import GetBook
+from unbound_books.core.use_cases.search_books import SearchBooks
 
 
 class AuthorResponse(BaseModel):

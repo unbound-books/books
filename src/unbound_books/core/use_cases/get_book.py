@@ -1,6 +1,6 @@
-from core.domain.book import Book
-from core.domain.errors import BookNotFound
-from core.ports import BookCatalog
+from unbound_books.core.domain.book import Book
+from unbound_books.core.domain.errors import BookNotFound
+from unbound_books.core.ports import BookCatalog
 
 
 class GetBook:

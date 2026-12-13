@@ -1,6 +1,6 @@
 """Where the files of our books can be downloaded."""
 
-from core.domain.book import DownloadLink, Format
+from unbound_books.core.domain.book import DownloadLink, Format
 
 # a mirror, as gutenberg.org blocks automated downloads
 MIRROR_URL = "https://gutenberg.pglaf.org/cache/epub"

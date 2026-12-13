@@ -1,8 +1,8 @@
 import json
 
-from core.domain.book import Author, Book
-from core.domain.page import Page
-from core.domain.search import SearchQuery, SearchResult
+from unbound_books.core.domain.book import Author, Book
+from unbound_books.core.domain.page import Page
+from unbound_books.core.domain.search import SearchQuery, SearchResult
 
 from . import queries
 from .mirror import download_links

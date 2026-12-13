@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from adapters.catalog.pipeline import run_pipeline
-from adapters.catalog.pipeline.errors import ImportCancelled
+from unbound_books.adapters.catalog.pipeline import run_pipeline
+from unbound_books.adapters.catalog.pipeline.errors import ImportCancelled
 from tests.archives import FRANKENSTEIN, make_archive, variant
 
 def query(database: Path, sql: str) -> list[tuple]:

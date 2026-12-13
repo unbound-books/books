@@ -4,13 +4,13 @@ install:
 	uv sync
 
 dev:
-	uv run fastapi dev main.py
+	uv run fastapi dev src/unbound_books/main.py
 
 run:
-	uv run fastapi run main.py
+	uv run fastapi run src/unbound_books/main.py
 
 import:
-	uv run python -m adapters.catalog.pipeline
+	uv run python -m unbound_books.adapters.catalog.pipeline
 
 test:
 	uv run pytest

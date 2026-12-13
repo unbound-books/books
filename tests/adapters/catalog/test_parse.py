@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from adapters.catalog.pipeline.parse import parse_book
+from unbound_books.adapters.catalog.pipeline.parse import parse_book
 
 FRANKENSTEIN = Path(__file__).parents[2] / "data" / "pg84.rdf"
 

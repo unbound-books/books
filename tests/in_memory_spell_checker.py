@@ -1,4 +1,4 @@
-from core.domain.search import SearchText
+from unbound_books.core.domain.search import SearchText
 
 
 class InMemorySpellChecker:

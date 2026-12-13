@@ -6,15 +6,15 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from adapters.api.books import add_error_handlers, books_router
-from adapters.api.health import health_router
-from adapters.catalog.catalog import SqliteBookCatalog
-from adapters.catalog.import_job import ImportJob, ImportState
-from adapters.catalog.pipeline import ARCHIVE_URL
-from adapters.catalog.spelling import SymSpellChecker, read_vocabulary
-from adapters.catalog.sqlite_client import SqliteClient
-from core.use_cases.get_book import GetBook
-from core.use_cases.search_books import SearchBooks
+from unbound_books.adapters.api.books import add_error_handlers, books_router
+from unbound_books.adapters.api.health import health_router
+from unbound_books.adapters.catalog.catalog import SqliteBookCatalog
+from unbound_books.adapters.catalog.import_job import ImportJob, ImportState
+from unbound_books.adapters.catalog.pipeline import ARCHIVE_URL
+from unbound_books.adapters.catalog.spelling import SymSpellChecker, read_vocabulary
+from unbound_books.adapters.catalog.sqlite_client import SqliteClient
+from unbound_books.core.use_cases.get_book import GetBook
+from unbound_books.core.use_cases.search_books import SearchBooks
 
 DATA = Path("data")
 

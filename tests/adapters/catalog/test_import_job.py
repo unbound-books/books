@@ -1,4 +1,4 @@
-from adapters.catalog.import_job import ImportJob, ImportState
+from unbound_books.adapters.catalog.import_job import ImportJob, ImportState
 from tests.archives import FRANKENSTEIN, make_archive
 
 
