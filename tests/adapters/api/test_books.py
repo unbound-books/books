@@ -9,6 +9,10 @@ from tests.in_memory_book_catalog import InMemoryBookCatalog
 from tests.in_memory_spell_checker import InMemorySpellChecker
 
 
+FOLDER = "https://gutenberg.pglaf.org/cache/epub/84"
+LINKS = {"epub": f"{FOLDER}/pg84-images-3.epub", "txt": f"{FOLDER}/pg84.txt"}
+
+
 def client(ready: bool = True) -> TestClient:
     catalog = InMemoryBookCatalog(to_book(FRANKENSTEIN))
     app = FastAPI()
@@ -24,6 +28,7 @@ def test_searches():
 
     assert body["total"] == 1
     assert [book["id"] for book in body["results"]] == [84]
+    assert body["results"][0]["download_links"] == LINKS
     assert (body["page"], body["page_size"]) == (1, 20)
 
 
@@ -32,7 +37,7 @@ def test_gets_a_book():
 
     assert body["title"] == "Frankenstein; or, The modern Prometheus"
     assert body["authors"][0]["name"] == "Shelley, Mary Wollstonecraft"
-    assert body["formats"] == ["epub", "txt"]
+    assert body["download_links"] == LINKS
 
 
 def test_an_unknown_book_is_404():

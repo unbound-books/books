@@ -1,10 +1,11 @@
 import json
 
-from core.domain.book import Author, Book, Format
+from core.domain.book import Author, Book
 from core.domain.page import Page
 from core.domain.search import SearchQuery, SearchResult
 
 from . import queries
+from .mirror import download_links
 from .sqlite_client import SqliteClient
 from .words import split_words
 
@@ -62,7 +63,6 @@ def _to_book(
     book_id, title, synopsis, publication, downloads, has_epub, has_txt,
     languages, authors, subjects, bookshelves,
 ) -> Book:  # fmt: skip
-    formats = ((Format.EPUB, has_epub), (Format.TXT, has_txt))
     return Book(
         id=book_id,
         title=title,
@@ -73,7 +73,7 @@ def _to_book(
         authors=tuple(_to_author(*author) for author in json.loads(authors)),
         subjects=tuple(json.loads(subjects)),
         bookshelves=tuple(json.loads(bookshelves)),
-        formats=tuple(name for name, present in formats if present),
+        download_links=download_links(book_id, has_epub, has_txt),
     )
 
 

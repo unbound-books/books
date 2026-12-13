@@ -17,6 +17,12 @@ class Author:
 
 
 @dataclass(frozen=True)
+class DownloadLink:
+    format: Format
+    url: str
+
+
+@dataclass(frozen=True)
 class Book:
     id: int
     title: str
@@ -28,4 +34,4 @@ class Book:
     authors: tuple[Author, ...]
     subjects: tuple[str, ...]
     bookshelves: tuple[str, ...]
-    formats: tuple[Format, ...]
+    download_links: tuple[DownloadLink, ...]

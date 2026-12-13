@@ -27,13 +27,13 @@ class BookSummary(BaseModel):
     authors: list[AuthorResponse]
     languages: list[str]
     downloads: int
+    download_links: dict[str, str]
 
 
 class BookResponse(BookSummary):
     synopsis: str | None
     subjects: list[str]
     bookshelves: list[str]
-    formats: list[str]
 
 
 class SearchResponse(BaseModel):
@@ -56,6 +56,7 @@ def _summary(book: Book) -> dict:
         ],
         "languages": book.languages,
         "downloads": book.downloads,
+        "download_links": {link.format: link.url for link in book.download_links},
     }
 
 
@@ -95,7 +96,6 @@ def books_router(
             synopsis=book.synopsis,
             subjects=book.subjects,
             bookshelves=book.bookshelves,
-            formats=book.formats,
         )
 
     return router

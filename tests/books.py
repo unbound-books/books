@@ -1,7 +1,7 @@
 """Sample books, both as the pipeline reads them and as the core sees them."""
 
 from adapters.catalog.pipeline.parse import AuthorRecord, BookRecord
-from core.domain.book import Author, Book, Format
+from core.domain.book import Author, Book, DownloadLink, Format
 
 SHELLEY = AuthorRecord(
     61, "Shelley, Mary Wollstonecraft", 1797, 1851, ("Shelley, Mary W.",)
@@ -26,8 +26,15 @@ def record(book_id: int, title: str, **changes) -> BookRecord:
     return BookRecord(id=book_id, title=title, **values | changes)
 
 
+def _links(source: BookRecord) -> tuple[DownloadLink, ...]:
+    folder = f"https://gutenberg.pglaf.org/cache/epub/{source.id}"
+    epub = DownloadLink(Format.EPUB, f"{folder}/pg{source.id}-images-3.epub")
+    txt = DownloadLink(Format.TXT, f"{folder}/pg{source.id}.txt")
+    present = ((epub, source.has_epub), (txt, source.has_txt))
+    return tuple(link for link, has_file in present if has_file)
+
+
 def to_book(source: BookRecord) -> Book:
-    formats = ((Format.EPUB, source.has_epub), (Format.TXT, source.has_txt))
     return Book(
         id=source.id,
         title=source.title,
@@ -41,7 +48,7 @@ def to_book(source: BookRecord) -> Book:
         ),
         subjects=source.subjects,
         bookshelves=source.bookshelves,
-        formats=tuple(name for name, present in formats if present),
+        download_links=_links(source),
     )
 
 

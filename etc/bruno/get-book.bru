@@ -13,4 +13,5 @@ get {
 assert {
   res.status: eq 200
   res.body.id: eq 84
+  res.body.download_links.epub: eq https://gutenberg.pglaf.org/cache/epub/84/pg84-images-3.epub
 }
