@@ -1,0 +1,9 @@
+[project]
+name = "unbound-books"
+version = "0.1.0"
+description = "Unbound Books API"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.168.0",
+]
