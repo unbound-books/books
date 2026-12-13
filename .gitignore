@@ -11,3 +11,6 @@ wheels/
 
 # Local discussion files
 .discussions/
+
+# Downloaded archive and database
+/data/
