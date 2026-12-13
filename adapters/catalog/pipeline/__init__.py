@@ -8,8 +8,9 @@ from .download import download
 from .load import connect, is_populated, load
 from .parse import read_archive
 
-# Taken from a mirror, as gutenberg.org blocks automated clients.
-ARCHIVE_URL = "https://gutenberg.pglaf.org/cache/epub/feeds/rdf-files.tar.bz2"
+# gutenberg.org blocks robots, but publishes this feed for programs to fetch.
+# Book files must come from a mirror instead.
+ARCHIVE_URL = "https://www.gutenberg.org/cache/epub/feeds/rdf-files.tar.bz2"
 
 
 def run_pipeline(

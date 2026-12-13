@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS books (
     id        INTEGER PRIMARY KEY,  -- Gutenberg ebook number
     title     TEXT NOT NULL,
     synopsis  TEXT,
+    publication TEXT,
     downloads INTEGER NOT NULL,
     has_epub  INTEGER NOT NULL,
     has_txt   INTEGER NOT NULL
@@ -51,3 +52,6 @@ CREATE VIRTUAL TABLE IF NOT EXISTS books_fts USING fts5 (
     subjects,
     tokenize = 'unicode61 remove_diacritics 2'
 );
+
+-- the words of the index, used to correct typos
+CREATE VIRTUAL TABLE IF NOT EXISTS books_vocab USING fts5vocab (books_fts, row);

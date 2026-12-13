@@ -1,0 +1,23 @@
+meta {
+  name: Search by language and page
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/books?q=dickens&language=en&page=2&page_size=5
+  body: none
+  auth: none
+}
+
+params:query {
+  q: dickens
+  language: en
+  page: 2
+  page_size: 5
+}
+
+assert {
+  res.status: eq 200
+  res.body.results: length 5
+}

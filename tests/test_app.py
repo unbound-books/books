@@ -16,4 +16,9 @@ def test_imports_in_the_background_after_startup(tmp_path):
             assert time.monotonic() < deadline, state
             time.sleep(0.01)
 
+        book = client.get("/books/84").json()
+        found = client.get("/books", params={"q": "shelley"}).json()
+
     assert state["books_processed"] == 1
+    assert book["title"].startswith("Frankenstein")
+    assert found["total"] == 1

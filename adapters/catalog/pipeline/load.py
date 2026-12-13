@@ -69,12 +69,14 @@ def load(
 
 def _insert(connection: sqlite3.Connection, book: BookRecord) -> None:
     connection.execute(
-        "INSERT INTO books (id, title, synopsis, downloads, has_epub, has_txt)"
-        " VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO books"
+        " (id, title, synopsis, publication, downloads, has_epub, has_txt)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?)",
         (
             book.id,
             book.title,
             book.synopsis,
+            book.publication,
             book.downloads,
             book.has_epub,
             book.has_txt,

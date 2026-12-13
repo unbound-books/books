@@ -1,0 +1,15 @@
+meta {
+  name: Get an unknown book
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/books/999999999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

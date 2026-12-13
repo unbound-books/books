@@ -1,6 +1,7 @@
 """Turns the RDF files of the Gutenberg archive into records."""
 
 import logging
+import re
 import tarfile
 import xml.etree.ElementTree as ET
 from collections.abc import Iterator
@@ -34,6 +35,7 @@ class BookRecord:
     id: int
     title: str
     synopsis: str | None
+    publication: str | None
     downloads: int
     rights: str
     kind: str
@@ -82,6 +84,7 @@ def parse_book(data: bytes) -> BookRecord:
         id=_number(ebook.get(ABOUT, "")),
         title=title,
         synopsis=synopsis or None,
+        publication=_publication(ebook.findtext("pgterms:marc260", "", NS)),
         downloads=int(ebook.findtext("pgterms:downloads", "0", NS)),
         rights=ebook.findtext("dcterms:rights", "", NS).strip(),
         kind=ebook.findtext("dcterms:type/rdf:Description/rdf:value", "", NS),
@@ -95,6 +98,11 @@ def parse_book(data: bytes) -> BookRecord:
         has_epub=any(url.endswith(".epub3.images") for url in files),
         has_txt=any(url.endswith(".txt.utf-8") for url in files),
     )
+
+
+def _publication(marc260: str) -> str | None:
+    """Where the source was first printed. "$a", "$b"... separate its parts."""
+    return _one_line(re.sub(r"\$[a-z]", " ", marc260)) or None
 
 
 def _parse_author(agent: ET.Element) -> AuthorRecord:

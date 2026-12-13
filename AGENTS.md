@@ -13,6 +13,7 @@ The core has a domain, use cases and ports. Everything technical is an adapter.
 - Use cases depend only on the domain and ports.
 - Adapters don't depend on each other. Only the application's entry point knows the concrete classes.
 - Use cases receive their ports and never create them.
+- Adapters deal with the application (use cases and ports). They see only the domain types it offers there, and nothing depends on how it is arranged inside.
 
 ## Responsibilities
 
