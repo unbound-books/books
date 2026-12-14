@@ -98,7 +98,7 @@ def _insert(connection: sqlite3.Connection, book: BookRecord) -> None:
             "INSERT OR IGNORE INTO book_authors VALUES (?, ?)", (book.id, author.id)
         )
 
-    for kind, names in (("subject", book.subjects), ("bookshelf", book.bookshelves)):
+    for kind, names in (("subject", book.subjects), ("genre", book.genres)):
         for name in names:
             connection.execute(
                 "INSERT OR IGNORE INTO subjects (name, kind) VALUES (?, ?)",
@@ -122,6 +122,6 @@ def _insert(connection: sqlite3.Connection, book: BookRecord) -> None:
             book.id,
             book.title,
             "\n".join(author_names),
-            "\n".join(book.subjects + book.bookshelves),
+            "\n".join(book.subjects + book.genres),
         ),
     )

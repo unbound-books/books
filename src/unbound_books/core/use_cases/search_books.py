@@ -1,4 +1,5 @@
-from unbound_books.core.domain.search import SearchQuery, SearchResult
+from unbound_books.core.domain.book import BookList
+from unbound_books.core.domain.search import SearchQuery
 from unbound_books.core.ports import BookCatalog, SpellChecker
 
 
@@ -7,7 +8,7 @@ class SearchBooks:
         self._catalog = catalog
         self._spell_checker = spell_checker
 
-    def execute(self, query: SearchQuery) -> SearchResult:
+    def execute(self, query: SearchQuery) -> BookList:
         result = self._catalog.search(query)
         if result.total:
             return result

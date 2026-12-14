@@ -7,6 +7,7 @@ import pytest
 from unbound_books.adapters.catalog.catalog import SqliteBookCatalog
 from unbound_books.adapters.catalog.pipeline.load import connect, load
 from unbound_books.adapters.catalog.sqlite_client import SqliteClient
+from unbound_books.core.domain.browse import BrowseQuery
 from unbound_books.core.domain.page import Page
 from unbound_books.core.domain.search import SearchQuery, SearchText
 from tests.books import FRANKENSTEIN, SAMPLE, to_book
@@ -74,3 +75,31 @@ def test_pages_through_results(make_catalog):
 
     assert (first.total, second.total) == (2, 2)
     assert {first.books[0].id, second.books[0].id} == {84, 18247}
+
+
+def browse(catalog, **options):
+    result = catalog.browse(BrowseQuery(**options))
+    return [book.id for book in result.books], result.total
+
+
+def test_browses_the_most_downloaded_first(make_catalog):
+    assert browse(make_catalog()) == ([84, 1260, 18247], 3)
+
+
+def test_keeps_to_a_genre(make_catalog):
+    catalog = make_catalog()
+
+    assert browse(catalog, genre="Horror") == ([84], 1)
+    assert browse(catalog, genre="Gothic fiction") == ([], 0)
+    assert ids(catalog, "shelley", genre="Horror") == [84]
+
+
+def test_filters_and_pages_while_browsing(make_catalog):
+    catalog = make_catalog()
+
+    assert browse(catalog, language="it") == ([18247], 1)
+    assert browse(catalog, page=Page(2, 1)) == ([1260], 3)
+
+
+def test_lists_the_genres(make_catalog):
+    assert make_catalog().genres() == ("Horror",)

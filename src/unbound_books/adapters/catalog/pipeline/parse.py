@@ -19,6 +19,8 @@ NS = {
 ABOUT = f"{{{NS['rdf']}}}about"
 RESOURCE = f"{{{NS['rdf']}}}resource"
 LCSH = "http://purl.org/dc/terms/LCSH"
+# how the source tells a genre from its other lists
+GENRE_MARK = "Category: "
 
 
 @dataclass(frozen=True)
@@ -42,7 +44,7 @@ class BookRecord:
     languages: tuple[str, ...]
     authors: tuple[AuthorRecord, ...]
     subjects: tuple[str, ...]
-    bookshelves: tuple[str, ...]
+    genres: tuple[str, ...]
     has_epub: bool
     has_txt: bool
 
@@ -94,7 +96,7 @@ def parse_book(data: bytes) -> BookRecord:
             for agent in ebook.iterfind("dcterms:creator/pgterms:agent", NS)
         ),
         subjects=_values(ebook, "dcterms:subject", member_of=LCSH),
-        bookshelves=_values(ebook, "pgterms:bookshelf"),
+        genres=_genres(ebook),
         has_epub=any(url.endswith(".epub3.images") for url in files),
         has_txt=any(url.endswith(".txt.utf-8") for url in files),
     )
@@ -135,6 +137,16 @@ def _values(
             values.append(value)
     # a repeated value would break the primary keys of the link tables
     return tuple(dict.fromkeys(values))
+
+
+def _genres(ebook: ET.Element) -> tuple[str, ...]:
+    """The source mixes genres with other lists, and marks which are which."""
+    labels = _values(ebook, "pgterms:bookshelf")
+    return tuple(
+        label.removeprefix(GENRE_MARK)
+        for label in labels
+        if label.startswith(GENRE_MARK)
+    )
 
 
 def _number(about: str) -> int:

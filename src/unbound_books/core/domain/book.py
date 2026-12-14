@@ -33,5 +33,13 @@ class Book:
     languages: tuple[str, ...]
     authors: tuple[Author, ...]
     subjects: tuple[str, ...]
-    bookshelves: tuple[str, ...]
+    genres: tuple[str, ...]
     download_links: tuple[DownloadLink, ...]
+
+
+@dataclass(frozen=True)
+class BookList:
+    """Some of the books that were asked for."""
+
+    books: tuple[Book, ...]
+    total: int

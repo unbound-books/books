@@ -1,8 +1,10 @@
 import pytest
 
+from unbound_books.core.domain.browse import BrowseQuery
 from unbound_books.core.domain.errors import BookNotFound, InvalidRequest
 from unbound_books.core.domain.page import Page
 from unbound_books.core.domain.search import SearchQuery, SearchText
+from unbound_books.core.use_cases.browse_books import BrowseBooks
 from unbound_books.core.use_cases.get_book import GetBook
 from unbound_books.core.use_cases.search_books import SearchBooks
 from tests.books import FRANKENSTEIN, to_book
@@ -63,3 +65,9 @@ def test_rejects_pages_we_do_not_offer(page):
 
 def test_a_page_knows_where_it_starts():
     assert Page(number=3, size=20).offset == 40
+
+
+def test_browses_the_catalog():
+    result = BrowseBooks(CATALOG).execute(BrowseQuery())
+
+    assert result.books == (to_book(FRANKENSTEIN),)

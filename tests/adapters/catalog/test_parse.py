@@ -27,7 +27,15 @@ def test_reads_a_real_record():
 
     assert "Gothic fiction" in book.subjects
     assert "PR" not in book.subjects  # a classification code, not a subject
-    assert "Movie Books" in book.bookshelves
+    assert "Novels" in book.genres
+
+
+def test_takes_only_genres_from_the_source_lists():
+    genres = parse_book(FRANKENSTEIN.read_bytes()).genres
+
+    assert "Science-Fiction & Fantasy" in genres
+    # a list the record is also on
+    assert "Movie Books" not in genres
 
 
 def test_rejects_a_file_without_a_book():

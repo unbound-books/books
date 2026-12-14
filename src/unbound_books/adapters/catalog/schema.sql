@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS book_authors (
 CREATE TABLE IF NOT EXISTS subjects (
     id   INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
-    kind TEXT NOT NULL CHECK (kind IN ('subject', 'bookshelf')),
+    kind TEXT NOT NULL CHECK (kind IN ('subject', 'genre')),
     UNIQUE (name, kind)
 );
 

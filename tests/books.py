@@ -19,7 +19,7 @@ def record(book_id: int, title: str, **changes) -> BookRecord:
         languages=("en",),
         authors=(),
         subjects=(),
-        bookshelves=(),
+        genres=(),
         has_epub=True,
         has_txt=True,
     )
@@ -47,7 +47,7 @@ def to_book(source: BookRecord) -> Book:
             for a in source.authors
         ),
         subjects=source.subjects,
-        bookshelves=source.bookshelves,
+        genres=source.genres,
         download_links=_links(source),
     )
 
@@ -60,7 +60,7 @@ FRANKENSTEIN = record(
     downloads=500,
     authors=(SHELLEY,),
     subjects=("Gothic fiction", "Monsters -- Fiction"),
-    bookshelves=("Movie Books",),
+    genres=("Horror",),
 )
 JANE_EYRE = record(1260, "Jane Eyre", downloads=400, authors=(BRONTE,), has_txt=False)
 LAST_MAN = record(

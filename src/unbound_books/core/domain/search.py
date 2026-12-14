@@ -1,6 +1,5 @@
 from dataclasses import dataclass, replace
 
-from .book import Book
 from .errors import InvalidRequest
 from .page import Page
 
@@ -25,13 +24,8 @@ class SearchQuery:
     text: SearchText
     page: Page = Page()
     language: str | None = None
+    genre: str | None = None
 
     def with_text(self, text: SearchText) -> "SearchQuery":
         """The same search, with another text."""
         return replace(self, text=text)
-
-
-@dataclass(frozen=True)
-class SearchResult:
-    books: tuple[Book, ...]
-    total: int

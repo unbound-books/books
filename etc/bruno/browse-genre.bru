@@ -1,0 +1,21 @@
+meta {
+  name: Most downloaded in a genre
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/books?genre=Novels&page_size=5
+  body: none
+  auth: none
+}
+
+params:query {
+  genre: Novels
+  page_size: 5
+}
+
+assert {
+  res.status: eq 200
+  res.body.results: length 5
+}

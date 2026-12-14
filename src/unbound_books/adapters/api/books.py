@@ -3,100 +3,69 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
 
-from unbound_books.core.domain.book import Book
+from unbound_books.adapters.api.responses import BookResponse, SearchResponse
+from unbound_books.core.domain.browse import BrowseQuery
 from unbound_books.core.domain.errors import BookNotFound, InvalidRequest
 from unbound_books.core.domain.page import Page
 from unbound_books.core.domain.search import SearchQuery, SearchText
+from unbound_books.core.use_cases.browse_books import BrowseBooks
 from unbound_books.core.use_cases.get_book import GetBook
+from unbound_books.core.use_cases.list_genres import ListGenres
 from unbound_books.core.use_cases.search_books import SearchBooks
 
 
-class AuthorResponse(BaseModel):
-    id: int
-    name: str
-    birth_year: int | None
-    death_year: int | None
-
-
-class BookSummary(BaseModel):
-    id: int
-    title: str
-    publication: str | None
-    authors: list[AuthorResponse]
-    languages: list[str]
-    downloads: int
-    download_links: dict[str, str]
-
-
-class BookResponse(BookSummary):
-    synopsis: str | None
-    subjects: list[str]
-    bookshelves: list[str]
-
-
-class SearchResponse(BaseModel):
-    results: list[BookSummary]
-    total: int
-    page: int
-    page_size: int
-
-
-def _summary(book: Book) -> dict:
-    return {
-        "id": book.id,
-        "title": book.title,
-        "publication": book.publication,
-        "authors": [
-            AuthorResponse(
-                id=a.id, name=a.name, birth_year=a.birth_year, death_year=a.death_year
-            )
-            for a in book.authors
-        ],
-        "languages": book.languages,
-        "downloads": book.downloads,
-        "download_links": {link.format: link.url for link in book.download_links},
-    }
-
-
-def books_router(
-    search_books: SearchBooks,
-    get_book: GetBook,
-    is_ready: Callable[[], bool] = lambda: True,
-) -> APIRouter:
+def _require_books(is_ready: Callable[[], bool]):
     def require_books() -> None:
         if not is_ready():
             raise HTTPException(503, "The catalog is still loading", {"Retry-After": "30"})
 
+    return Depends(require_books)
+
+
+def genres_router(
+    list_genres: ListGenres, is_ready: Callable[[], bool] = lambda: True
+) -> APIRouter:
+    router = APIRouter(tags=["genres"], dependencies=[_require_books(is_ready)])
+
+    @router.get("/genres")
+    def genres() -> list[str]:
+        return list(list_genres.execute())
+
+    return router
+
+
+def books_router(
+    search_books: SearchBooks,
+    browse_books: BrowseBooks,
+    get_book: GetBook,
+    is_ready: Callable[[], bool] = lambda: True,
+) -> APIRouter:
     router = APIRouter(
-        prefix="/books", tags=["books"], dependencies=[Depends(require_books)]
+        prefix="/books", tags=["books"], dependencies=[_require_books(is_ready)]
     )
 
     # plain functions, so that FastAPI runs the blocking work in a thread pool
     @router.get("")
     def search(
-        q: str, language: str | None = None, page: int = 1, page_size: int = 20
+        q: str | None = None,
+        language: str | None = None,
+        genre: str | None = None,
+        page: int = 1,
+        page_size: int = 20,
     ) -> SearchResponse:
-        result = search_books.execute(
-            SearchQuery(SearchText(q), Page(page, page_size), language)
-        )
-        return SearchResponse(
-            results=[BookSummary(**_summary(book)) for book in result.books],
-            total=result.total,
-            page=page,
-            page_size=page_size,
-        )
+        window = Page(page, page_size)
+        if q is None:
+            result = browse_books.execute(BrowseQuery(window, language, genre))
+        else:
+            query = SearchQuery(SearchText(q), window, language, genre)
+            result = search_books.execute(query)
+        return SearchResponse.from_books(result, window)
 
     @router.get("/{book_id}")
     def get(book_id: Annotated[int, Path(ge=1, lt=2**63)]) -> BookResponse:
         book = get_book.execute(book_id)
-        return BookResponse(
-            **_summary(book),
-            synopsis=book.synopsis,
-            subjects=book.subjects,
-            bookshelves=book.bookshelves,
-        )
+        return BookResponse.from_book(book)
 
     return router
 
