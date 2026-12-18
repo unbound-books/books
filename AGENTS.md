@@ -23,6 +23,10 @@ The core has a domain, use cases and ports. Everything technical is an adapter.
 - Technical models stay inside their adapter and get translated to domain types.
 - Don't invent rules or layers to make the core look bigger.
 
+## Code
+
+- Comments are rare and say why, never what. If code needs a comment to be understood, make the code clearer instead. A comment never refers to the task, the conversation or what comes later, so no "for now" or "until".
+
 ## Naming
 
 - Use cases are a verb and a noun, with no suffix, and are run with `execute()`.
